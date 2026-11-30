@@ -2,10 +2,34 @@
 #include <string>
 using namespace std;
 
-// المرحلة 1: الأحمر (Red)
-// دالة مبدئية فارغة: ترجع false دائماً، فيفشل أول اختبار
+// المرحلة 2: الأخضر (Green)
+// أبسط كود يمر على الحروف ويجتاز الاختبارات الخمسة
 bool isValidEmail(string email) {
-    return false;
+    int length = email.length();   // طول النص
+    int atPosition = -1;           // مكان @ (-1 تعني لم نجدها بعد)
+    bool hasDotAfterAt = false;    // هل جاءت نقطة بعد @؟
+
+    for (int i = 0; i < length; i++) {
+        // أي مسافة تجعل البريد غير صحيح
+        if (email[i] == ' ') {
+            return false;
+        }
+        // نحفظ مكان @
+        if (email[i] == '@') {
+            atPosition = i;
+        }
+        // نقطة جاءت بعد @
+        if (email[i] == '.' && atPosition != -1) {
+            hasDotAfterAt = true;
+        }
+    }
+
+    // إذا لم توجد @ فالبريد خاطئ
+    if (atPosition == -1) {
+        return false;
+    }
+
+    return hasDotAfterAt;
 }
 
 // دالة اختبار: تقارن النتيجة الفعلية بالنتيجة المتوقعة
